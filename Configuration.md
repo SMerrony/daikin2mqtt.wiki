@@ -28,9 +28,9 @@ update_period = 60                  # Seconds pause (s) between regular updates 
   friendly_name = "Spare_Bedroom"  
 ```
 
-Replace the inverter details with your onw and add an `[[inverter]]` section for every unit you want to monitor/control.
+Replace the inverter details with your own and add an `[[inverter]]` section for every unit you want to monitor/control.
 
-A file similar to the above named `configuration.toml` is in the `examples` directory.
+A file similar to the above named `configuration.toml` may be found in the `examples` directory.
 
 ## MQTT Configuration
 

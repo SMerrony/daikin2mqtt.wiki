@@ -1,8 +1,6 @@
-N.B. Henceforth we assume you have set the base_topic to "daikin2mqtt".
+We assume throughout this guide that you have set the base_topic to "daikin2mqtt".
 
 ## MQTT Topics
-
-N.B. Henceforth we assume you have set the base_topic to "daikin2mqtt".
 
 There are three main types of message topic:
 
