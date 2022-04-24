@@ -12,7 +12,9 @@ A binary for 64-bit Linux (Debian-based) might be included with a release, other
 ## Build from Source
 
 ### Prerequisites
- * *daikin2mqtt* is written in Go - you will need Go 1.16 or later installed to build the software.
+ * *daikin2mqtt* is written in Ada - you will need GNAT Ada version 9.4 or later installed to build the software.
+ * `ada-toml` from https://github.com/pmderodat/ada-toml
+ * `mosquitto` (mosquitto-ada) from https://github.com/persan/mosquitto-ada
   
 ## Obtain the Source
 * Download the code in either .zip or .tar.gz format from github.com/SMerrony/daikin2mqtt/releases/latest
@@ -20,9 +22,7 @@ A binary for 64-bit Linux (Debian-based) might be included with a release, other
 * `cd` into the source directory
 
 ## Build
-`go build cmd/daikin2mqtt.go`
-
-If this is the first time you have built the software on this machine then go might automatically download a handful of small libraries that are used.
+`gprbuild -Xmode=release`
 
 The build should complete quickly with no errors and produce a 
 `daikin2mqtt` executable in the current directory.
