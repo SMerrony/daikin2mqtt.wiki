@@ -15,16 +15,14 @@ username = ""                       # MQTT broker user (use "" for none)
 password = ""                       # MQTT broker password (use "" for none)
 
 [daikin]
-discovery_timeout = 5               # Seconds to wait for units to respond
-rediscovery_minutes = 20            # Minutes between unit discovery attempts
 update_period = 60                  # Seconds pause (s) between regular updates from inverters
 
 [[inverter]]
-  mac = "C0E434E69F27"              # The unpunctuated MAC address of the unit
+  ip_addr = "192.168.1.50"          # The (static) IP address of the unit  
   friendly_name = "Steve_Office"    # Must be unique. Will form part of the MQTT topic
   
 [[inverter]]
-  ip_addr = "192.168.1.51"          # The (static) IP address of the unit             
+  ip_addr = "192.168.1.51"          # Another unit...            
   friendly_name = "Spare_Bedroom"  
 ```
 
@@ -47,18 +45,19 @@ A file similar to the above named `configuration.toml` may be found in the `exam
 
 | Item | Suggested Range | Description |
 | ---- | --------------- | ----------- |
-| discovery_timeout | 2 - 10 | The number of seconds to wait for all units to respond to a UDP discovery request, suggested values range from 2 - 10 seconds.  Do not set too high as some other functions might be suspended during the discovery period.  Undiscovered units usually respond to the next discovery request. |
-| rediscovery_minutes | 15 - 120 | The time to wait between discovery attempts.  Each time a unit is discovered it is marked online within *daikin2mqtt* and its current IP address is stored.
 | update_period | 30 - 600 | How many seconds to wait between actively monitoring all configured inverters.  Note that this does not influence the 'reactivity' of any MQTT front-end to commands as all `set` commands are automatically followed by an implicit `get`, rather, it controls how often a front-end is updated without user intervention. |
 
 ## Inverter Configuration
 
 | Item | Description |
 | ---- | ----------- |
-| ip_addr | The (static) IP address of an inverter (actually, the adaptor connected to an inverter).  __Or...__|
-| mac  | The MAC address of an inverter (actually, the adaptor connected to an inverter).  Find this out from your WiFi router's front-end - it probably be shown punctuated with colons, eg. `C0:E4:34:E6:9F:27`, omit the colons in the configuration file. |
+| ip_addr | The (static) IP address of an inverter (actually, the adaptor connected to an inverter). |
 | friendly_name | A unique identifier from the user's perspective.  It is used as the second part of the MQTT topic for all messages to identify a particular inverter, i.e. the topic will be `daikin2mqtt/<friendly_name>/...`.  Avoid special characters and spaces (or test them carefully). |
 
-You must specify an unique `friendly_name` for each inverter and __either__ an `ip_addr` __or__ a `mac` address (not both).  
+You must specify both a unique `friendly_name` for each inverter and an `ip_addr`.  
 
-It is suggested that, where possible, you use static IP addresses for the inverters - configured via your router or DHCP server.  There is a performance and stability advantage to only having IP-addressed inverters in your configuration.  (If there are no units configured by MAC addres then Daikin2MQTT will not need to use UDP discovery - which seems to be a weak point for many Daikin wifi adaptors.)
+Experience has shown that there are considerable benefits to assigning static IP address to your inverters.  (Although it is possible to 'discover' units via UDP - this is not reliable.)
+
+It is strongly suggested that, where possible, you use static IP addresses for the inverters - configured via your router or DHCP server. 
+
+Daikin2MQTT no longer supports UDP discovery - which seems to be a weak point for many Daikin wifi adaptors.

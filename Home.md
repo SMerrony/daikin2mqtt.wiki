@@ -15,8 +15,7 @@ Welcome to the *daikin2mqtt* wiki!
 
 1. The configuration file is loaded
 2. A connection to the MQTT broker is established
-3. A Discovery is run to find Daikin inverters on the local network
-4. A task is launched to monitor all on-line and configured inverters' controls and sensors
-5. A task is launched to re-run Discovery at a used-configured interval
-6. The program handles MQTT requests to control and monitor the inverters
+3. A task is launched to monitor all on-line and configured inverters' controls and sensors, 
+results are published via MQTT
+4. The program handles MQTT requests to control and monitor the inverters
 

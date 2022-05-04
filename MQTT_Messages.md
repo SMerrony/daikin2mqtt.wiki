@@ -33,7 +33,8 @@ In order to simplify use with dashboards (eg. Node-Red), after a successful `set
 
 ## MQTT Messages
 
-Messages (payloads) are all in JSON format.
+Messages (payloads) are all in JSON format. As per normal, whitespace is not significant in
+the JSON messages - it is used below just for clarity.
 
 ### Basic
 ```
